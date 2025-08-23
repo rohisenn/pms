@@ -1,43 +1,47 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
 
-// Import Page Components
-import LoginPage from '../pages/LoginPage';
+import React from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import DashboardPage from '../pages/DashboardPage';
 import ProductCatalogPage from '../pages/ProductCatalogPage';
 import InventoryManagementPage from '../pages/InventoryManagementPage';
 import NotFoundPage from '../pages/NotFoundPage';
+import LoginPage from '../pages/LoginPage';
+import RegisterPage from '../pages/RegisterPage';
+import { useAuth } from '../context/AuthContext';
 
-// Import the Protected Route HOC
-import ProtectedRoute from './ProtectedRoute';
-
-const AppRoutes = () => {
-  return (
-    <Routes>
-      {/* Public Route */}
-      <Route path="/login" element={<LoginPage />} />
-
-      {/* Protected Routes */}
-      [cite_start]{/* The allowedRoles array is based on the Role Permissions Matrix in the SRS [cite: 167] */}
-      
-      <Route element={<ProtectedRoute allowedRoles={['ADMIN', 'MANAGER', 'EMPLOYEE']} />}>
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/products" element={<ProductCatalogPage />} />
-      </Route>
-
-      <Route element={<ProtectedRoute allowedRoles={['ADMIN', 'MANAGER', 'EMPLOYEE']} />}>
-        <Route path="/inventory" element={<InventoryManagementPage />} />
-      </Route>
-
-      {/* Example of an Admin-only route */}
-      {/* <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
-        <Route path="/users" element={<UserManagementPage />} />
-      </Route> */}
-
-      {/* Catch-all route for 404 Not Found pages */}
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
-  );
+const ProtectedRoute = ({ children, roles }) => {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" />;
+  if (roles && !roles.includes(user.role)) return <Navigate to="/" />;
+  return children;
 };
+
+const AppRoutes = () => (
+  <Routes>
+  <Route path="/login" element={<LoginPage />} />
+  <Route path="/register" element={<RegisterPage />} />
+    <Route path="/" element={
+      <ProtectedRoute roles={["ADMIN", "MANAGER", "EMPLOYEE"]}>
+        <DashboardPage />
+      </ProtectedRoute>
+    } />
+    <Route path="/dashboard" element={
+      <ProtectedRoute roles={["ADMIN", "MANAGER"]}>
+        <DashboardPage />
+      </ProtectedRoute>
+    } />
+    <Route path="/products" element={
+      <ProtectedRoute roles={["ADMIN", "MANAGER"]}>
+        <ProductCatalogPage />
+      </ProtectedRoute>
+    } />
+    <Route path="/inventory" element={
+      <ProtectedRoute roles={["ADMIN", "MANAGER", "EMPLOYEE"]}>
+        <InventoryManagementPage />
+      </ProtectedRoute>
+    } />
+    <Route path="*" element={<NotFoundPage />} />
+  </Routes>
+);
 
 export default AppRoutes;
