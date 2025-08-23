@@ -1,0 +1,727 @@
+(SRS)
+Product Management System
+1. Introduction
+1.1 Purpose
+The purpose of this Software Requirements Specification (SRS) is to define the complete
+functional and non-functional requirements for the Product Management System. This
+document serves as the official guide for the development, testing, and deployment of the
+system. Its primary goal is to provide a comprehensive, online platform that simplifies and
+streamlines the entire product management lifecycle, from initial registration and
+cataloging to inventory tracking and performance analysis. The system will create an
+efficient and modern experience for all users involved in product management.
+1.2 Scope
+The Product Management System is a web-based application designed to manage the
+product-related operations of an organization. The system will provide distinct user
+interfaces for different roles, each with specific functionalities.
+In-Scope:
+Product Catalog Management: The ability for authorized users (ADMIN, MANAGER)
+to perform full CRUD (Create, Read, Update, Delete) operations on product records.
+Product Registration: A user-friendly online form to submit new product details,
+including metadata, specifications, and images.
+Inventory Tracking: Functionality to track the current stock levels of each product and
+manage inventory adjustments (e.g., adding stock, recording sales).
+Supplier Management: The ability to register and manage supplier details and
+iamneo
+—An NIIT Venture
+Product Management System - SRS
+Page 1/22
+
+associate products with specific suppliers.
+Search and Filter: Comprehensive search functionality allowing users to find products
+by name, SKU, category, or other metadata, and filter results accordingly.
+Product Analytics: A dashboard for authorized users (ADMIN, MANAGER) to view key
+product performance metrics and reports.
+API Development: A secure, RESTful backend API built with Spring Boot to handle all
+business logic and data persistence.
+User Interface (IJI): A modern, responsive frontend developed with React.js that
+provides a seamless user experience on both desktop and mobile devices.
+Out-of-Scope:
+E-commerce Functionality: The system will not include a shopping cart, checkout, or
+any other features of a retail website. It is strictly for internal product management.
+Payment Gateway Integration: The system will not process or manage financial
+transactions.
+Advanced Supply Chain Management: The system will not handle complex logistics
+such as shipping, warehousing, or delivery tracking. It will focus solely on inventory
+levels.
+Customer Relationship Management (CRM): The system will not store customer data
+or manage customer interactions.
+Barcode or QR Code Generation: The system will not generate barcodes or QR codes
+for products.
+Mobile Applications: The system will be a web-based application; dedicated native
+mobile apps for iOS or Android are not in the scope of this project.
+1.3 Definitions, Acronyms, and Abbreviations
+•
+API: Application Programming Interface. A set of defined rules that enables different
+software programs to communicate.
+CRUD: Create, Read, Update, Delete. The four basic functions of persistent storage.
+HTTPS: Hypertext Transfer Protocol Secure. The secure version of HTTP, where
+communication is encrypted.
+JWT: JSON Web Token. A compact, URL-safe means of representing claims to be
+transferred between two parties.
+
+
+RBAC: Role-Based Access Control. An approach to restricting system access to
+authorized users based on their assigned role.
+REST: Representational State Transfer. An architectural style for designing networked
+applications.
+SKU: Stock Keeping Unit. A unique code used to identify a product within an inventory
+management system.
+IJI/UX: User Interface / User Experience. The interface through which users interact
+with a system and the overall experience they have while using it.
+1.4 References
+IEEE Std 830-1998: IEEE Recommended Practice for Software Requirements
+Specifications.
+Spring Boot Documentation:
+htt s: ocs.s rin .ios rin -boot ocs curren eferenc
+React.js Official Documentation:
+RFC 7519: JSON Web Token (JWT) specification.
+tm
+WCAG 2.1 AA: Web Content Accessibility Guidelines, version 2.1, Level AA.
+1.5 Overview
+This SRS is structured to provide a comprehensive and detailed view of the Product
+Management System. Section I covers the introductory context, including the document's
+purpose, project scope, and an overview. Section 2, the "Overall Description," details the
+product's perspective, major functions, user classes, and technical environment. Section 3,
+"Specific Requirements," is the core of the document, presenting a detailed breakdown of
+all functional and non-functional requirements. Finally, Section 4 contains appendices that
+provide supplementary information such as a detailed permissions matrix, a data dictionary,
+use cases, and a high-level system architecture.
+
+2. Overall Description
+2.1 Product Perspective
+The Product Management System is a standalone, two-tier web application. It is composed
+of a frontend built with React.js and a backend built with Spring Boot, which communicate
+via a secure REST API. This modular architecture allows for the independent development,
+testing, and deployment of each tier. The system will be hosted in a cloud environment,
+providing accessibility from any modern web browser. While this project is a standalone
+management system, its API-driven design allows for future integration with other internal
+systems such as an Enterprise Resource Planning (ERP) or a Customer Relationship
+Management (CRM) system.
+2.2 Product Functions
+The system's core functionalities are organized into distinct modules:
+Authentication Module: Manages user login, registration, and session security using
+JWTs. It verifies user credentials and assigns roles to enforce access control.
+Product Catalog Module: Provides authorized users with the tools to manage the
+complete lifecycle of a product. This includes creating new product entries, updating
+product details, and managing images and specifications.
+Inventory Management Module: Allows authorized users to track and manage the
+stock levels of each product. This includes recording stock additions, subtractions, and
+adjustments.
+Supplier Management Module: Provides functionality to register, view, and update
+supplier information and link them to products.
+Analytics Dashboard Module: An administrative and managerial dashboard that
+provides an overview of key product metrics, such as stock levels, top-selling
+
+categories (for future enhancement), and product registration trends.
+Search and Filter Module: Offers advanced search and filter capabilities to easily
+locate specific products, categories, or suppliers based on various criteria.
+User Profile Module: Allows all users (ADMIN, MANAGER, EMPLOYEE) to view and
+manage their own profile information.
+2.3 User Classes and Characteristics
+The system is designed to serve three distinct user classes, each with specific permissions
+and responsibilities.
+•
+Admin:
+o
+Permissions: Full system access. The ADMIN role can perform all CRUD
+operations on products. inventory, suppliers, and other user accounts. They have
+access to all dashboards and reporting features.
+Characteristics: This user is typically a system administrator or a senior manager.
+They require a complete overview of all operations and have the authority to
+manage all system data. They are expected to be proficient with the application.
+Manager:
+o
+o
+Permissions: Restricted access. MANAGERs can perform CRUD operations on
+products and suppliers. They can view inventory and analytics reports. They
+cannot manage user accounts.
+Characteristics: This user is a product manager or a team lead. Their primary goal
+is to manage the product catalog and track product performance. They are
+expected to have a good understanding of the company's product lines and
+inventory needs.
+Employee:
+c
+Permissions: Limited access. EMPLOYEEs can view the product catalog and
+inventory levels. They can perform basic inventory adjustments (e.g., adding stock).
+They cannot add new products or manage other users.
+Characteristics: The end-user of the system, such as a warehouse worker or a
+sales representative. They require a straightforward and fast way to access
+product information and update inventory. They are expected to have minimal
+technical proficiency.
+
+
+2.4 Operating Environment
+The system is a distributed application with a clear separation between the frontend and
+backend.
+Frontend Environment:
+o
+o
+o
+o
+o
+Framework: React.js (latest stable version).
+Languages: JavaScript (ES6+), HTML5, CSS3.
+Styling: A modern CSS framework (e.g., Bootstrap, Tailwind CSS) for responsive
+design.
+Deployment: The frontend will be deployed as static files to a web server (e.g.,
+Nginx) or a cloud service (e.g., AWS S3, Vercel).
+Client Compatibility: The Ul must be compatible with the two most recent
+versions of major web browsers (Chrome, Firefox, Safari, Edge) on both desktop
+and mobile platforms.
+•
+•
+Backend Environment:
+o
+o
+o
+o
+o
+o
+Framework: Spring Boot (latest stable version, 3.x).
+Languages: Java 17 or higher.
+Persistence: JPA for database interaction.
+Security: Spring Security for authentication and authorization.
+Deployment: The backend will be a standalone JAR file deployed to a server or a
+containerized environment (e.g., Docker).
+API Protocol: REST over HTTPS.
+Database Environment:
+o
+o
+o
+Type: MySQL 8.x or later.
+Driver: JDBC driver for Java.
+Schema: The database schema is defined in Section 3.4.
+2.5 Design and Implementation Constraints
+• Security: All protected API endpoints must enforce a valid JVMT token. User passwords
+
+
+must be hashed using a robust, one-way algorithm like BCrypt. CORS must be
+properly configured on the backend.
+Technology Stack: The core technology stack is fixed: React.js for the frontend, Spring
+Boot for the backend, and MySQL for the database.
+Responsiveness: The IJI must be fully responsive and provide a seamless experience
+on a variety of screen sizes, from mobile phones to large desktop monitors.
+Authentication: Authentication must be stateless, relying exclusively on JWTs. No
+server-side sessions will be maintained.
+API Design: All backend APIs must adhere to RESTful principles, using standard HTTP
+methods and status codes.
+Code Quality: All code must be well-documented and follow established coding
+standards.
+Deployment: The system must be containerized using Docker to ensure consistent
+deployment across different environments.
+2.6 user Documentation
+The following documentation will be provided as part of the project delivery:
+Administrator Guide: A comprehensive manual for system administrators, detailing
+user, product, inventory, and supplier management procedures.
+Manager IJser Manual: A step-by-step guide for managers on how to add new
+products, manage product details, and view analytics reports.
+Developer Guide: Technical documentation for developers, including API specifications
+(using Swagger/OpenAPl), frontend component architecture, and local setup
+instructions.
+Release Notes: A log of all new features, bug fixes, and known issues for each
+software release.
+2.7 Assumptions and Dependencies
+• user Environment: It is assumed that users will access the system from a modern web
+
+
+browser with a stable internet connection.
+Backend Availability: The backend server and its associated database are assumed to
+be consistently available and running.
+Infrastructure: A server environment (physical or virtual) with an operating system
+(Linux or Windows), a Java Runtime Environment (JRE), and a MySQL database
+instance is available for deployment.
+Product Data: It is assumed that all product data provided during registration is
+accurate and truthful. The system will not verify this data with external sources.
+3. Specific Requirements
+3.1 External Interfaces
+3.1.1 user Interfaces
+The IJI will be designed to be intuitive and role-specific, providing a distinct experience for
+ADMIN, MANAGER, and EMPLOYEE.
+•
+Login Page: A simple login form with fields for email and password.
+Admin Dashboard:
+o A navigation sidebar with links to Product Management, Inventory, and User
+Management.
+o A main content area with KPIs like total products, total categories, and current
+inventory value.
+Product Catalog Page (Manager View):
+o A searchable and filterable table listing all products.
+o Columns will include SKU, Product Name, Category, Current Stock, and action
+buttons to Edit or Delete.
+
+
+o A "Register New Product" button.
+Product Detail Page:
+o A page displaying all product metadata, including specifications, description, and
+images.
+o An Inventory Management section showing current stock levels and a form to
+adjust stock.
+Inventory Management Page (Employee View):
+o A searchable table of all products with columns for SKIJ, Product Name, and Stock
+Level.
+o A form to select a product and adjust its inventory level.
+Product Analytics Dashboard (Admin/Manager View):
+o A dashboard displaying charts and graphs of key product metrics (e.g., products
+added per month, top-selling categories).
+3.1.2 Software Interfaces
+The backend exposes a RESTful API. The following table provides a high-level overview of
+key endpoints:
+Endpoint
+/api/auth/login
+/api/products
+Method
+POST
+GET
+Description
+Authenticate
+user and return
+a JWT.
+Retrieve a list
+of all products,
+with optional
+filters.
+Authentication
+Required?
+No
+Yes
+Roles
+All
+ADMIN,
+MANAGER,
+EMPLOYEE
+
+
+/api/products/{i
+d}
+/api/products
+/api/products/{i
+d}
+/api/inventory/{i
+d}
+/api/suppliers
+/api/suppliers
+/api/analytics/p
+roducts/monthl
+GET
+POST
+PUT
+PUT
+GET
+poST
+GET
+Retrieve
+details for a
+specific
+product.
+Register a new
+product.
+Update an
+existing
+product record.
+Update the
+inventory level
+for a specific
+product.
+Retrieve a list
+of all suppliers.
+Register a new
+supplier.
+Retrieve
+monthly
+product
+registration
+analytics.
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+ADMIN,
+MANAGER,
+EMPLOYEE
+ADMIN,
+MANAGER
+ADMIN,
+MANAGER
+ADMIN,
+MANAGER,
+EMPLOYEE
+ADMIN,
+MANAGER
+ADMIN,
+MANAGER
+ADMIN,
+MANAGER
+3.1.3 Communication Interfaces
+
+
+•
+Protocol: All communication must be secured using HTTPS (SSL/TLS).
+Data Format: All data exchange (requests and responses) will use the JSON format.
+Authorization Header: For all protected endpoints, the frontend must include a JWT in
+the Authorization header in the format: Authorization: Bearer <JWT_token>.
+3.2 Functional Requirements
+3.2.1 FRI.' User Authentication and Role Management
+•
+Description: The system will provide a secure login and registration process for all
+users. Authentication will be stateless, using JWTs. The system will enforce
+role-based access control, ensuring that each user can only perform actions authorized
+by their assigned role.
+Inputs: Email and password for login.
+Processing: The backend will validate credentials against the users table, generating a
+JWT upon successful login. User registration will be handled by the ADMIN role.
+Outputs: A JWT upon successful authentication.
+3.2.2 FR2.• Product Registration and Catalog Management
+•
+Description: The system will enable authorized users to manage the complete product
+catalog. This includes creating new products with detailed metadata, updating existing
+product information, and managing product images.
+Inputs: Product details (name, sku, category, supplier, description, price, images).
+Processing: The backend will validate that the SKU is unique. It will then create a new
+product record and persist it to the database. Updates to product information will be
+validated and saved.
+Outputs: A new product record or an updated product record.
+
+3.2.3 FR3: Inventory Tracking
+Description: This functionality is for managing the stock levels of each product. It
+enables authorized users to view current inventory and make adjustments.
+Inputs: Product ID, and the amount to add or subtract from the current stock level.
+Processing: The backend will update the stock_level field for the specified product. All
+inventory adjustments will be recorded in an inventory_history table for auditing.
+Outputs: An updated inventory level for the product.
+3.2.4 FR4: Search and Filtering
+Description: The system must provide a comprehensive search and filtering
+mechanism for all users to find specific products quickly.
+Inputs: A search query string, filter criteria (category, supplier), and sorting criteria
+(name, sku, price).
+Processing: The backend will perform a search on the products table, matching the
+search query against name, sku, and description. Results will be filtered and sorted
+according to the provided parameters.
+Outputs: A paginated and sorted list of products that match the search and filter
+criteria.
+3.2.5 FR5: Product Analytics Dashboard
+Description: The system will provide a dashboard for managers and administrators to
+visualize key product metrics.
+Inputs: Time range, filter criteria (e.g., category).
+Processing: The backend will perform queries on the products and inventory_history
+tables to calculate metrics such as total products, low-stock alerts, and product
+registration trends.
+Outputs: A JSON object containing the data points for charts and graphs to be
+
+rendered on the frontend dashboard.
+3.2.6 FR6: Supplier Management
+Description: This functionality allows for the registration and management of supplier
+information and links them to products.
+Inputs: Supplier details (name, contact_person, email, phone_number).
+Processing: The backend will create a new supplier record and validate that the
+supplier name is unique. Products can then be linked to this supplier.
+Outputs: A new supplier record or an updated supplier record.
+3.2.7 FR7: Notification System
+Description: The system will provide a simple notification system to alert users of
+important events, such as low stock levels.
+Inputs: A trigger event (e.g., a product's stock level drops below a predefined
+threshold).
+Processing: When a relevant event occurs, the frontend will be alerted and will
+display a non-intrusive on-screen notification.
+Outputs: A temporary, on-screen notification to the relevant user.
+3.3 Performance Requirements
+Response Time:
+o API response for a simple data retrieval (e.g., a product's details) must be less than
+500 ms.
+o A search query on a database of 50,000 products must return results in under 2
+seconds.
+System Capacity: The backend must support at least 500 concurrent users without
+performance degradation.
+
+
+Data Processing: The time to register a new product, including image upload, shoulc
+be less than 3 seconds.
+3.4 Logical Database Requirements
+The database schema is designed to be normalized and efficient.
+•
+users Table:
+0
+0
+0
+0
+0
+id (BIGINT, PRIMARY KEY, AUTO_INCREMENT)
+email (VARCHAR(255), UNIQUE, NOT NULL)
+password_hash (VARCHAR(255), NOT NULL)
+role (ENUM('ADMIN', 'MANAGER', 'EMPLOYEE'), NOT NULL)
+name (VARCHAR(255))
+products Table:
+0
+0
+0
+o
+o
+0
+0
+id (BIGINT, PRIMARY KEY, AUTO_INCREMENT)
+name (VARCHAR(255), NOT NULL)
+sku (VARCHAR(255), UNIQUE, NOT NULL)
+description (TEXT)
+category_id (BIGINT, FOREIGN KEY to categories.id)
+supplier_id (BIGINT, FOREIGN KEY to suppliers.id)
+price (DECIMAL(IO, 2))
+categories Table:
+0 id (BIGINT, PRIMARY KEY, AUTO_INCREMENT)
+0 name (VARCHAR(255), UNIQUE, NOT NULL)
+suppliers Table:
+0
+0
+0
+0
+o
+id (BIGINT, PRIMARY KEY, AUTO_INCREMENT)
+name (VARCHAR(255), UNIQUE, NOT NULL)
+contact-person (VARCHAR(255))
+email (VARCHAR(255))
+phone_number (VARCHAR(20))
+inventory Table:
+0 id (BIGINT, PRIMARY KEY, AUTO_INCREMENT)
+0 product_id (BIGINT, UNIQUE, FOREIGN KEYt0 products.id)
+0 stock_level (INT, DEFAULT 0)
+
+
+o min_stock_level (IN T)
+inventory_history Table:
+0
+o
+0
+o
+0
+id (BIGINT, PRIMARY KEY, AUTO_INCREMENT)
+inventory_id (BIGINT, FOREIGN KEY to inventory.id)
+user_id (BIGINL FOREIGN KEY to users.id)
+adjustment_amount (INT)
+timestamp (DATETIME)
+3.5 Design Constraints
+Frameworks: The project must be built on the specified technology stack: React.js,
+Spring Boot, and MySQL.
+Frontend IJI: The IJI will be developed using a responsive design framework to ensure
+compatibility across devices.
+Backend Code: All database access will be performed via JPA. Direct SQL queries are
+prohibited.
+Password Hashing: Passwords must be hashed using the BCrypt algorithm with a
+work factor of at least 10.
+Deployment: The system must be containerized using Docker to facilitate deployment
+and portability.
+3.6 Software System Attributes
+3.6.1 Reliability
+The system must be highly reliable.
+• Uptime: The system must maintain a minimum of 99.9% uptime for core services.
+• Error Handling: The system will provide clear error messages to the user for validation
+
+
+failures and display user-friendly error pages for critical failures.
+Data Integrity: The system will use database transactions to ensure data consistency,
+especially for inventory adjustments.
+3.6.2 Availability
+The system will be available for use 24/7.
+• Service Availability: All user roles will have access to the system around the clock.
+• Redundancy: The deployment architecture will include redundancy for the application
+and database to prevent a single point of failure.
+3.6.3 Security
+Authentication: Authentication will be based on stateless JWTs.
+Authorization: Role-based access control will be strictly enforced on all backend
+endpoints.
+Data Encryption: All network traffic will be encrypted using HTTPS.
+Input Validation: Both the frontend and backend will perform rigorous input validation
+to prevent common attacks.
+3.6.4 Maintainability
+The system's codebase will be designed for long-term maintainability.
+•
+Modularity: The codebase will have a clear, modular structure with a separation of
+concerns.
+Documentation: The code will be well-commented, and API documentation will be
+generated using a tool like Swagger.
+
+3.6.5 Portability
+The system will be portable across different environments.
+Containerization: The use of Docker will ensure that the system can be easily
+deployed and run on any platform.
+Configuration: All environment-specific settings will be externalized and managed
+through environment variables.
+3.6.6 Scalability
+The system will be built to handle future growth.
+Horizontal Scaling: The stateless backend can be easily scaled horizontally by adding
+more server instances behind a load balancer.
+Database: The database schema is designed to be efficient, and future scaling could
+involve read replicas or sharding.
+3.6.7 Usability
+The system will be intuitive and easy to use for all user roles.
+User-Centric Design: The IJI/UX will prioritize a simple and logical user journey,
+particularly for employees managing inventory.
+Accessibility: The Ul will adhere to WCAG 2.1 AA standards.
+3.7 Other Requirements
+•
+•
+Testing: A minimum of 85% test coverage is required for all backend and frontend
+code.
+Compliance: The system must comply with relevant data privacy regulations.
+
+Deployment: A CI/CD pipeline will be established for automated testing and
+deployment.
+4. Appendices
+Appendix A: Role Permissions Matrix
+This matrix details the specific permissions for each user role on various system features.
+Feature
+View Products
+Search & Filter
+Products
+View Product
+Details
+View Inventory
+Levels
+Adjust Inventory
+Register New
+Product
+Employee
+Manager
+Admin
+
+Update Product
+Details
+Delete Product
+View Supplier Info
+Manage Suppliers
+View Analytics
+Dashboard
+Manage User
+Accounts
+x
+x
+x
+x
+x
+x
+x
+x
+Appendix B: Data Dictionary
+This section defines the key data objects and their attributes.
+User Object:
+o
+o
+o
+id: Unique identifier.
+email: User's email address.
+name: Full name.
+role: User's assigned role.
+Product Object:
+o
+o
+o
+o
+o
+id: Unique identifier.
+name: Product name.
+sku: Unique Stock Keeping Unit.
+description: Product description.
+category_id: Foreign key to the Category object.
+
+supplier_id: Foreign key to the Supplier object.
+O
+price: Product price.
+O
+Category Object:
+id: Unique identifier.
+O
+name: Category name.
+O
+Supplier Object:
+id: Unique identifier.
+O
+name: Supplier's name.
+O
+contact_person: Main point of contact.
+O
+Inventory Object:
+id: Unique identifier.
+O
+product_id: Foreign key to the Product object.
+stock_level: Current stock quantity.
+min_stock_level: Minimum required stock level for alerts.
+O
+Inventory History Object:
+O
+o
+id: Unique identifier.
+inventory_id: Foreign key to the Inventory object.
+user_id: User who made the adjustment.
+adjustment_amount: Amount of stock change.
+timestamp: Date and time of the adjustment.
+Appendix C: Use Cases
+C.I use Case: Manager Registers a New Product
+•
+Actor: Manager
+Goal: To successfully create a new product entry in the catalog.
+Preconditions: The MANAGER is logged into the system.
+Flow of Events:
+1. The MANAGER navigates to the "Product Catalog" page and clicks "Register New
+Product."
+
+2.
+3.
+4.
+5.
+6.
+The system displays a form with fields for name, sku, category, supplier, price,
+description, and image uploads.
+The MANAGER fills in the details and clicks "Save."
+The frontend sends a POST request to the /api/products endpoint.
+The backend validates the data, including the uniqueness of the SKIJ, creates a
+new product record, and a corresponding inventory record.
+The system returns a success response, and a notification is displayed.
+C.2 use Case: Employee Updates Inventory
+Actor: Employee
+Goal: To adjust the stock level of a specific product.
+Preconditions: The EMPLOYEE is logged into the system.
+Flow of Events:
+1.
+2.
+3.
+4.
+5.
+6.
+The EMPLOYEE navigates to the "Inventory Management" page.
+The EMPLOYEE finds the product and enters the stock adjustment amount (e.g.,
++50, -10).
+The EMPLOYEE clicks "Update Stock."
+The frontend sends a PUT request to the /api/inventory/{id} endpoint.
+The backend validates the input, updates the stock_level in the inventory table,
+and logs the transaction in the inventory_history table.
+The system returns a success response, and the new stock level is displayed.
+C.3 use Case: Admin Views Product Analytics
+Actor: Admin
+Goal: To get a high-level overview of product performance and trends.
+Preconditions: The ADMIN is logged into the system.
+Flow of Events:
+1. The ADMIN navigates to the "Analytics Dashboard."
+2. The system makes GET requests to various analytics endpoints (e.g.,
+/api/analytics/products/monthly).
+
+3.
+4.
+5.
+The backend performs aggregate queries on the products and inventory_history
+tables.
+The backend returns JSON data containing metrics like product count, low-stock
+product list, etc.
+The frontend receives the data and renders charts and graphs on the dashboard.
+Appendix D: System Architecture
+The Product Management System follows a classic two-tier client-server architecture.
+Client Tier (Frontend): This layer is a browser-based application built with React.js. It
+is responsible for all user-facing interactions, rendering the IJI, and managing the
+application's state. It communicates with the backend via RESTful API calls.
+Server Tier (Backend): This layer is a robust, stateless application built with Spring
+Boot. It is responsible for all business logic, data validation, security, and
+communication with the database. It exposes a set of REST endpoints that are
+consumed by the frontend. This tier is designed to be highly scalable and is deployed
+in a containerized environment.
+Data Tier (Database): This layer consists of a MySQL database instance. It is
+responsible for the persistent storage of all system data. The backend server is the
+only component with direct access to the database.
